@@ -1,0 +1,35 @@
+# Stress Risk ML Pipeline Configuration
+
+data:
+  path: data/real_dataset.csv  # Real Kaggle dataset (Student Stress Factors)
+  n_samples: 1500  # Only used if generating synthetic data
+  seed: 42
+  test_size: 0.20
+
+training:
+  cv_folds: 5
+  tune_hyperparameters: true
+  tuning_iter: 30  # RandomizedSearchCV iterations per model
+
+models:
+  logistic_regression:
+    enabled: true
+  decision_tree:
+    enabled: true
+  random_forest:
+    enabled: true
+  naive_bayes:
+    enabled: true
+
+feature_selection:
+  enabled: true
+  top_k: 15
+
+output:
+  results_dir: results
+  plots_dir: results/plots
+  metrics_file: results/metrics.json
+  model_dir: results/models
+
+logging:
+  level: INFO
